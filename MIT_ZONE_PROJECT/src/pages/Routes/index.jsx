@@ -12,8 +12,10 @@ import Watch from "../WebTemplate/Watch/index.jsx";
 import Headphone from "../WebTemplate/Headphone/index.jsx";
 import Accessories from "../WebTemplate/Accessories/index.jsx";
 import News from "../WebTemplate/News/index.jsx";
+import NewsArticleDetail from "../WebTemplate/News/NewsArticleDetail/index.jsx";
 import Cart from "../WebTemplate/Carts/index.jsx";
 import ProductDetail from "../WebTemplate/ProductDetail/index.jsx";
+import LoginPage from "../WebTemplate/Auth/LoginPage.jsx";
 
 const routes = [
     {
@@ -53,12 +55,20 @@ const routes = [
                 element: Accessories,
             },
             {
+                path: "news/:newsId",
+                element: NewsArticleDetail,
+            },
+            {
                 path: "news",
                 element: News,
             },
             {
                 path: "cart",
                 element: Cart,
+            },
+            {
+                path: "login",
+                element: LoginPage,
             },
         ],
     },

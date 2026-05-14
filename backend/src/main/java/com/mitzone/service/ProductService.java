@@ -120,6 +120,7 @@ public class ProductService {
         dto.setOriginalPrice(product.getOriginalPrice());
         dto.setStockQuantity(product.getStockQuantity());
         dto.setRating(product.getRating());
+        dto.setImageUrl(product.getImageUrl());
         dto.setCategoryId(product.getCategory() != null ? product.getCategory().getId() : null);
         dto.setCategoryName(product.getCategory() != null ? product.getCategory().getName() : null);
         dto.setStatus(product.getStatus() != null ? product.getStatus().name() : null);

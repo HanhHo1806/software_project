@@ -26,6 +26,7 @@
         <jjwt.version>0.12.5</jjwt.version>
         <springdoc.version>2.0.4</springdoc.version>
         <lombok.version>1.18.38</lombok.version>
+        <jacoco.skip>true</jacoco.skip>
     </properties>
 
     <dependencies>

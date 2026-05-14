@@ -23,8 +23,17 @@ const ProductCard = ({ sale }) => {
             className="sale-card block w-[145px] shrink-0 rounded-[14px] bg-[#2f2f2f] px-[10px] pb-6 pt-8 no-underline sm:w-[155px] sm:pb-7 sm:pt-9 lg:w-[160px]"
         >
             <div className="mb-3 w-full text-center">
-                <div className="mx-auto flex h-[86px] w-[86px] items-center justify-center rounded-[10px] bg-[#1a1a1a] text-gray-500">
-                    <i className="fa-solid fa-image"></i>
+                <div className="mx-auto flex h-[86px] w-[86px] items-center justify-center overflow-hidden rounded-[10px] bg-[#1a1a1a] text-gray-500">
+                    {product?.imageUrl ? (
+                        <img
+                            src={product.imageUrl}
+                            alt=""
+                            className="h-full w-full object-contain p-1"
+                            loading="lazy"
+                        />
+                    ) : (
+                        <i className="fa-solid fa-image"></i>
+                    )}
                 </div>
             </div>
 

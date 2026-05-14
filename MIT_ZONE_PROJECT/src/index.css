@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+/* Rich text from API (trusted backend HTML) on news article pages */
+.news-article-shell .mit-news-root h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.news-article-shell .mit-news-root h3 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.news-article-shell .mit-news-root p {
+  margin-bottom: 0.9rem;
+}
+
+.news-article-shell .mit-news-root ol,
+.news-article-shell .mit-news-root ul {
+  margin: 0.75rem 0 1rem 1.25rem;
+  padding: 0;
+}
+
+.news-article-shell .mit-news-root li {
+  margin-bottom: 0.35rem;
+}
+
+.news-article-shell .mit-news-root table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.news-article-shell .mit-news-root th,
+.news-article-shell .mit-news-root td {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.news-article-shell .mit-news-root th {
+  background: rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  color: #fff;
+}
+
+.news-article-shell .mit-news-root a {
+  color: #2997ff;
+  text-decoration: none;
+}
+
+.news-article-shell .mit-news-root a:hover {
+  text-decoration: underline;
+}
+
+.news-article-shell .mit-news-root em {
+  color: #c8c8c8;
+}

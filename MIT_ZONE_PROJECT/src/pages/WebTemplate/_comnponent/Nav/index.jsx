@@ -1,7 +1,12 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../../../../store/authSlice";
 
 const Nav = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { token, user } = useSelector((s) => s.auth);
   useEffect(() => {
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
@@ -189,6 +194,31 @@ const Nav = () => {
 
           {/* RIGHT */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {token ? (
+              <div className="hidden max-w-[140px] items-center gap-2 sm:flex">
+                <span className="truncate text-xs text-white/70" title={user?.email}>
+                  {user?.fullName || user?.email}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    dispatch(logout());
+                    navigate("/");
+                  }}
+                  className="rounded-full border border-white/15 bg-transparent px-2.5 py-1 text-[11px] text-white/80 hover:bg-white/10"
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="rounded-full border border-yellow-400/60 px-3 py-1.5 text-xs font-medium text-yellow-400 no-underline hover:bg-yellow-400/10"
+              >
+                Sign in
+              </Link>
+            )}
+
             <button
               id="openSearch"
               type="button"

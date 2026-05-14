@@ -12,9 +12,9 @@ const DynamicProductDisplay = ({ categoryId = 2, componentName = "MacDisplay" })
 
   useEffect(() => {
     if (categoryId) {
-      dispatch(fetchProductsByCategory({ categoryId, page: 0, size: 100 }));
+      dispatch(fetchProductsByCategory({ categoryId, page: 0, size: 500 }));
     } else {
-      dispatch(fetchProducts({ page: 0, size: 100 }));
+      dispatch(fetchProducts({ page: 0, size: 500 }));
     }
   }, [dispatch, categoryId]);
 
@@ -177,8 +177,17 @@ const DynamicProductDisplay = ({ categoryId = 2, componentName = "MacDisplay" })
               onClick={(e) => handleProductClick(e, product.id)}
               className="product-card relative min-h-[400px] sm:min-h-[460px] pt-8 sm:pt-12 px-4 sm:px-6 pb-12 rounded-2xl sm:rounded-3xl overflow-hidden text-center bg-[#2f2f2f] text-inherit no-underline shadow-[0_14px_28px_rgba(0,0,0,0.22)] flex flex-col items-center justify-center transition hover:-translate-y-[6px]"
             >
-              <div className="w-full h-40 sm:h-56 mb-4 sm:mb-6 flex items-center justify-center">
-                <i className="fa-solid fa-image text-3xl sm:text-4xl text-gray-600"></i>
+              <div className="w-full h-40 sm:h-56 mb-4 sm:mb-6 flex items-center justify-center overflow-hidden rounded-xl bg-[#1a1a1a]">
+                {product.imageUrl ? (
+                  <img
+                    src={product.imageUrl}
+                    alt=""
+                    className="max-h-full max-w-full object-contain p-2"
+                    loading="lazy"
+                  />
+                ) : (
+                  <i className="fa-solid fa-image text-3xl sm:text-4xl text-gray-600"></i>
+                )}
               </div>
               <h3 className="mb-3 sm:mb-4 text-white text-sm sm:text-base font-semibold line-clamp-2">{product.name}</h3>
               <div className="flex items-baseline justify-center gap-2 sm:gap-3 flex-wrap">
