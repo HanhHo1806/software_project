@@ -101,7 +101,7 @@ public class CartService {
             logger.info("Added new cart item");
         }
 
-        Cart refreshed = cartRepository.findById(cart.getId()).orElse(cart);
+        Cart refreshed = cartRepository.findByIdWithItems(cart.getId()).orElse(cart);
         return convertToDTO(refreshed);
     }
 
@@ -128,7 +128,7 @@ public class CartService {
         cartItem.setQuantity(quantity);
         cartItemRepository.save(cartItem);
 
-        Cart refreshed = cartRepository.findById(cart.getId()).orElse(cart);
+        Cart refreshed = cartRepository.findByIdWithItems(cart.getId()).orElse(cart);
         return convertToDTO(refreshed);
     }
 
@@ -147,7 +147,7 @@ public class CartService {
         }
 
         cartItemRepository.delete(cartItem);
-        Cart refreshed = cartRepository.findById(cart.getId()).orElse(cart);
+        Cart refreshed = cartRepository.findByIdWithItems(cart.getId()).orElse(cart);
         return convertToDTO(refreshed);
     }
 
@@ -159,7 +159,7 @@ public class CartService {
                 .orElseThrow(() -> new ResourceNotFoundException("Cart not found"));
 
         cartItemRepository.deleteByCartId(cart.getId());
-        Cart refreshed = cartRepository.findById(cart.getId()).orElse(cart);
+        Cart refreshed = cartRepository.findByIdWithItems(cart.getId()).orElse(cart);
         return convertToDTO(refreshed);
     }
 
