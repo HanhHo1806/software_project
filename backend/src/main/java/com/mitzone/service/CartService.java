@@ -1,23 +1,31 @@
 package com.mitzone.service;
 
-import com.mitzone.dto.CartDTO;
-import com.mitzone.dto.AddToCartRequestDTO;
-import com.mitzone.entity.*;
-import com.mitzone.exception.BadRequestException;
-import com.mitzone.exception.ResourceNotFoundException;
-import com.mitzone.repository.*;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import com.mitzone.dto.AddToCartRequestDTO;
+import com.mitzone.dto.CartDTO;
+import com.mitzone.entity.Cart;
+import com.mitzone.entity.CartItem;
+import com.mitzone.entity.Product;
+import com.mitzone.entity.ProductVariant;
+import com.mitzone.entity.User;
+import com.mitzone.exception.BadRequestException;
+import com.mitzone.exception.ResourceNotFoundException;
+import com.mitzone.repository.CartItemRepository;
+import com.mitzone.repository.CartRepository;
+import com.mitzone.repository.ProductRepository;
+import com.mitzone.repository.ProductVariantRepository;
+import com.mitzone.repository.UserRepository;
 
 @Service
 public class CartService {

@@ -2,9 +2,11 @@ package com.mitzone.service;
 
 import com.mitzone.dto.ProductDTO;
 import com.mitzone.dto.ProductVariantDTO;
+import com.mitzone.entity.Category;
 import com.mitzone.entity.Product;
 import com.mitzone.entity.ProductVariant;
 import com.mitzone.exception.ResourceNotFoundException;
+import com.mitzone.repository.CategoryRepository;
 import com.mitzone.repository.ProductRepository;
 import com.mitzone.repository.ProductVariantRepository;
 import org.slf4j.Logger;
@@ -28,6 +30,9 @@ public class ProductService {
 
     @Autowired
     private ProductVariantRepository productVariantRepository;
+
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @Transactional(readOnly = true)
     public Page<ProductDTO> getAllProducts(Pageable pageable) {
@@ -109,6 +114,72 @@ public class ProductService {
                 .stream()
                 .map(this::convertVariantToDTO)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ProductDTO> getAllProductsAdmin(Pageable pageable) {
+        return productRepository.findAll(pageable).map(this::convertToDTO);
+    }
+
+    @Transactional
+    public ProductDTO createProduct(ProductDTO dto) {
+        Category category = categoryRepository.findById(dto.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+
+        Product product = new Product();
+        product.setName(dto.getName());
+        product.setDescription(dto.getDescription());
+        product.setCategory(category);
+        product.setBasePrice(dto.getBasePrice());
+        product.setOriginalPrice(dto.getOriginalPrice());
+        product.setStockQuantity(dto.getStockQuantity() != null ? dto.getStockQuantity() : 0);
+        product.setStatus(dto.getStatus() != null ? Product.Status.valueOf(dto.getStatus()) : Product.Status.ACTIVE);
+        product.setImageUrl(dto.getImageUrl());
+
+        Product saved = productRepository.save(product);
+
+        if (dto.getVariants() != null) {
+            for (ProductVariantDTO vDto : dto.getVariants()) {
+                ProductVariant v = new ProductVariant();
+                v.setProduct(saved);
+                v.setVariantName(vDto.getVariantName());
+                v.setVariantValue(vDto.getVariantValue());
+                v.setPriceAdjustment(vDto.getPriceAdjustment() != null ? vDto.getPriceAdjustment() : BigDecimal.ZERO);
+                v.setStockQuantity(vDto.getStockQuantity() != null ? vDto.getStockQuantity() : 0);
+                v.setSku(vDto.getSku());
+                productVariantRepository.save(v);
+            }
+        }
+
+        return convertToDTO(productRepository.findById(saved.getId()).orElse(saved));
+    }
+
+    @Transactional
+    public ProductDTO updateProduct(Long productId, ProductDTO dto) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
+
+        if (dto.getName() != null) product.setName(dto.getName());
+        if (dto.getDescription() != null) product.setDescription(dto.getDescription());
+        if (dto.getBasePrice() != null) product.setBasePrice(dto.getBasePrice());
+        if (dto.getOriginalPrice() != null) product.setOriginalPrice(dto.getOriginalPrice());
+        if (dto.getStockQuantity() != null) product.setStockQuantity(dto.getStockQuantity());
+        if (dto.getStatus() != null) product.setStatus(Product.Status.valueOf(dto.getStatus()));
+        if (dto.getImageUrl() != null) product.setImageUrl(dto.getImageUrl());
+        if (dto.getCategoryId() != null) {
+            Category category = categoryRepository.findById(dto.getCategoryId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+            product.setCategory(category);
+        }
+
+        return convertToDTO(productRepository.save(product));
+    }
+
+    @Transactional
+    public void deleteProduct(Long productId) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
+        productRepository.delete(product);
     }
 
     private ProductDTO convertToDTO(Product product) {

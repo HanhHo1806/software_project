@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/cart")
 @Tag(name = "Cart", description = "Shopping cart endpoints")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 @SecurityRequirement(name = "bearer")
 public class CartController {
 

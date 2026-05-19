@@ -57,8 +57,8 @@ public class AuthService {
         logger.info("User registered successfully: {} with ID: {}", request.getEmail(), savedUser.getId());
 
         // Generate tokens
-        String accessToken = jwtTokenProvider.generateAccessToken(savedUser.getEmail(), savedUser.getId());
-        String refreshToken = jwtTokenProvider.generateRefreshToken(savedUser.getEmail(), savedUser.getId());
+        String accessToken = jwtTokenProvider.generateAccessToken(savedUser.getEmail(), savedUser.getId(), savedUser.getRole().toString());
+        String refreshToken = jwtTokenProvider.generateRefreshToken(savedUser.getEmail(), savedUser.getId(), savedUser.getRole().toString());
 
         return AuthResponseDTO.builder()
                 .userId(savedUser.getId())
@@ -85,8 +85,8 @@ public class AuthService {
         logger.info("User logged in successfully: {}", request.getEmail());
 
         // Generate tokens
-        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail(), user.getId());
-        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail(), user.getId());
+        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail(), user.getId(), user.getRole().toString());
+        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail(), user.getId(), user.getRole().toString());
 
         return AuthResponseDTO.builder()
                 .userId(user.getId())
@@ -112,7 +112,7 @@ public class AuthService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UnauthorizedException("User not found"));
 
-        String newAccessToken = jwtTokenProvider.generateAccessToken(email, userId);
+        String newAccessToken = jwtTokenProvider.generateAccessToken(email, userId, user.getRole().toString());
 
         return AuthResponseDTO.builder()
                 .userId(userId)

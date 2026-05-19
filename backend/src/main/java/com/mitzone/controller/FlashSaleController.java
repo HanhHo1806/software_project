@@ -19,7 +19,6 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/flash-sales")
 @Tag(name = "Flash Sales", description = "Flash sale endpoints")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 public class FlashSaleController {
 
     @Autowired

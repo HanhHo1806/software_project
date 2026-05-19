@@ -55,4 +55,39 @@ public class CategoryService {
         Category parent = getCategoryById(parentCategoryId);
         return categoryRepository.findByParentCategory(parent);
     }
+
+    @Transactional
+    public Category createCategory(String name, String description, Long parentCategoryId) {
+        logger.info("Creating category: {}", name);
+        Category category = new Category();
+        category.setName(name);
+        category.setDescription(description);
+        if (parentCategoryId != null) {
+            Category parent = getCategoryById(parentCategoryId);
+            category.setParentCategory(parent);
+        }
+        return categoryRepository.save(category);
+    }
+
+    @Transactional
+    public Category updateCategory(Long id, String name, String description, Long parentCategoryId) {
+        logger.info("Updating category: {}", id);
+        Category category = getCategoryById(id);
+        if (name != null && !name.isBlank()) category.setName(name);
+        if (description != null) category.setDescription(description);
+        if (parentCategoryId != null) {
+            Category parent = getCategoryById(parentCategoryId);
+            category.setParentCategory(parent);
+        } else {
+            category.setParentCategory(null);
+        }
+        return categoryRepository.save(category);
+    }
+
+    @Transactional
+    public void deleteCategory(Long id) {
+        logger.info("Deleting category: {}", id);
+        Category category = getCategoryById(id);
+        categoryRepository.delete(category);
+    }
 }

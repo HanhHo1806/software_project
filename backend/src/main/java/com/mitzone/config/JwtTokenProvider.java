@@ -28,21 +28,22 @@ public class JwtTokenProvider {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateAccessToken(String email, Long userId) {
-        return generateToken(email, userId, jwtExpirationMs);
+    public String generateAccessToken(String email, Long userId, String role) {
+        return generateToken(email, userId, role, jwtExpirationMs);
     }
 
-    public String generateRefreshToken(String email, Long userId) {
-        return generateToken(email, userId, refreshTokenExpirationMs);
+    public String generateRefreshToken(String email, Long userId, String role) {
+        return generateToken(email, userId, role, refreshTokenExpirationMs);
     }
 
-    private String generateToken(String email, Long userId, long expirationMs) {
+    private String generateToken(String email, Long userId, String role, long expirationMs) {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + expirationMs);
 
         return Jwts.builder()
                 .subject(email)
                 .claim("userId", userId)
+                .claim("role", role)
                 .issuedAt(now)
                 .expiration(expiryDate)
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
@@ -65,6 +66,15 @@ public class JwtTokenProvider {
                 .parseSignedClaims(token)
                 .getPayload()
                 .get("userId", Long.class);
+    }
+
+    public String getRoleFromToken(String token) {
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("role", String.class);
     }
 
     public boolean validateToken(String token) {

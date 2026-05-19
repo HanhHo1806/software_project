@@ -133,6 +133,11 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    public Page<OrderDTO> getAllOrders(Pageable pageable) {
+        return orderRepository.findAll(pageable).map(this::convertToDTO);
+    }
+
+    @Transactional(readOnly = true)
     public Page<OrderDTO> getOrdersByUserId(Long userId, Pageable pageable) {
         logger.info("Fetching orders for user {}", userId);
 

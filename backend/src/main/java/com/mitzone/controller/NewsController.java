@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/news")
 @Tag(name = "News", description = "News listing for storefront")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 public class NewsController {
 
     @Autowired
