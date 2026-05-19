@@ -43,7 +43,12 @@ export default function LoginPage() {
       } catch (err) {
         console.error(err);
       }
-      navigate(from, { replace: true });
+      const role = action.payload?.user?.role;
+      if (role === "ADMIN") {
+        navigate("/admin/dashboard", { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
     }
   }
 
@@ -146,11 +151,6 @@ export default function LoginPage() {
             {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Register"}
           </button>
         </form>
-
-        <p className="mt-6 text-center text-sm text-white/40">
-          Demo: <span className="text-white/70">customer@mitzone.com</span> /{" "}
-          <span className="text-white/70">customer123</span>
-        </p>
 
         <div className="mt-6 text-center">
           <Link to="/" className="text-yellow-400/90 text-sm no-underline hover:underline">

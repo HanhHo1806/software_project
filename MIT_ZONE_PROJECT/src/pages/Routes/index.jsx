@@ -6,6 +6,9 @@ import Ipad from "../WebTemplate/Ipad";
 import Mac from "../WebTemplate/Mac";
 import Dashboard from "../AdminTemplate/Dashboard";
 import Category from "../AdminTemplate/Category";
+import AdminOrders from "../AdminTemplate/Orders";
+import AdminProducts from "../AdminTemplate/Products";
+import AdminCustomers from "../AdminTemplate/Customers";
 import NotFound from "../PageNotFound";
 import { Route } from "react-router-dom";
 import Watch from "../WebTemplate/Watch/index.jsx";
@@ -16,74 +19,45 @@ import NewsArticleDetail from "../WebTemplate/News/NewsArticleDetail/index.jsx";
 import Cart from "../WebTemplate/Carts/index.jsx";
 import ProductDetail from "../WebTemplate/ProductDetail/index.jsx";
 import LoginPage from "../WebTemplate/Auth/LoginPage.jsx";
+import StoresPage from "../WebTemplate/Stores/index.jsx";
+import FooterInfoPage from "../WebTemplate/FooterInfo/index.jsx";
+import SearchPage from "../WebTemplate/Search/index.jsx";
+import OrdersPage from "../WebTemplate/Orders/index.jsx";
+import ProtectedAdminRoute from "./ProtectedAdminRoute.jsx";
 
 const routes = [
     {
         path: "",
         element: WebTemplate,
         nested: [
-            {
-                path: "",
-                element: Home,
-            },
-            {
-                path: "product/:productId",
-                element: ProductDetail,
-            },
-            {
-                path: "iphone",
-                element: Iphone,
-            },
-            {
-                path: "ipad",
-                element: Ipad,
-            },
-            {
-                path: "mac",
-                element: Mac,
-            },
-            {
-                path: "watch",
-                element: Watch,
-            },
-            {
-                path: "headphones",
-                element: Headphone,
-            },
-            {
-                path: "accessories",
-                element: Accessories,
-            },
-            {
-                path: "news/:newsId",
-                element: NewsArticleDetail,
-            },
-            {
-                path: "news",
-                element: News,
-            },
-            {
-                path: "cart",
-                element: Cart,
-            },
-            {
-                path: "login",
-                element: LoginPage,
-            },
+            { path: "", element: Home },
+            { path: "product/:productId", element: ProductDetail },
+            { path: "iphone", element: Iphone },
+            { path: "ipad", element: Ipad },
+            { path: "mac", element: Mac },
+            { path: "watch", element: Watch },
+            { path: "headphones", element: Headphone },
+            { path: "accessories", element: Accessories },
+            { path: "news/:newsId", element: NewsArticleDetail },
+            { path: "news", element: News },
+            { path: "cart", element: Cart },
+            { path: "login", element: LoginPage },
+            { path: "stores", element: StoresPage },
+            { path: "info/:slug", element: FooterInfoPage },
+            { path: "search", element: SearchPage },
+            { path: "orders", element: OrdersPage },
         ],
     },
     {
         path: "admin",
         element: AdminTemplate,
+        protected: true,
         nested: [
-            {
-                path: "dashboard",
-                element: Dashboard,
-            },
-            {
-                path: "category",
-                element: Category,
-            },
+            { path: "dashboard", element: Dashboard },
+            { path: "category", element: Category },
+            { path: "orders", element: AdminOrders },
+            { path: "products", element: AdminProducts },
+            { path: "customers", element: AdminCustomers },
         ],
     },
     {
@@ -97,11 +71,10 @@ const renderRoutes = () => {
         const Layout = route.element;
 
         if (route.nested) {
-            return (
+            const outlet = (
                 <Route key={route.path} path={route.path} element={<Layout />}>
                     {route.nested.map((nestedRoute) => {
                         const Page = nestedRoute.element;
-
                         return (
                             <Route
                                 key={nestedRoute.path}
@@ -112,11 +85,36 @@ const renderRoutes = () => {
                     })}
                 </Route>
             );
-        } else {
-            return (
-                <Route key={route.path} path={route.path} element={<Layout />} />
-            );
+
+            if (route.protected) {
+                return (
+                    <Route
+                        key={route.path}
+                        path={route.path}
+                        element={
+                            <ProtectedAdminRoute>
+                                <Layout />
+                            </ProtectedAdminRoute>
+                        }
+                    >
+                        {route.nested.map((nestedRoute) => {
+                            const Page = nestedRoute.element;
+                            return (
+                                <Route
+                                    key={nestedRoute.path}
+                                    path={nestedRoute.path}
+                                    element={<Page />}
+                                />
+                            );
+                        })}
+                    </Route>
+                );
+            }
+
+            return outlet;
         }
+
+        return <Route key={route.path} path={route.path} element={<Layout />} />;
     });
 };
 

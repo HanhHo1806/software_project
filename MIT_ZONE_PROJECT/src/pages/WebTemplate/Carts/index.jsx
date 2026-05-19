@@ -34,6 +34,7 @@ export default function Cart() {
   const [cart, setCart] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [actionError, setActionError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
 
@@ -44,6 +45,7 @@ export default function Cart() {
   const [addressLine, setAddressLine] = useState("");
   const [note, setNote] = useState("");
   const [agree, setAgree] = useState(false);
+  const [checkoutError, setCheckoutError] = useState(null);
 
   const loadServerCart = useCallback(async () => {
     setLoading(true);
@@ -92,6 +94,7 @@ export default function Cart() {
 
   async function updateQty(itemId, nextQty) {
     if (nextQty < 1) return;
+    setActionError(null);
     if (!token) {
       updateGuestLineQuantity(itemId, nextQty);
       setCart(buildGuestCartView());
@@ -103,11 +106,12 @@ export default function Cart() {
       });
       setCart(res.data?.data);
     } catch (e) {
-      window.alert(e.response?.data?.message || "Could not update quantity");
+      setActionError(e.response?.data?.message || "Could not update quantity");
     }
   }
 
   async function removeItem(itemId) {
+    setActionError(null);
     if (!token) {
       removeGuestLine(itemId);
       setCart(buildGuestCartView());
@@ -117,24 +121,25 @@ export default function Cart() {
       const res = await client.delete(`/cart/items/${itemId}`);
       setCart(res.data?.data);
     } catch (e) {
-      window.alert(e.response?.data?.message || "Could not remove item");
+      setActionError(e.response?.data?.message || "Could not remove item");
     }
   }
 
   async function handleCheckout(e) {
     e.preventDefault();
+    setCheckoutError(null);
     if (!token) return;
     if (!agree) {
-      window.alert("Please agree to the data processing policy to place your order.");
+      setCheckoutError("Please agree to the data processing policy to place your order.");
       return;
     }
     const phoneDigits = phone.replace(/\D/g, "");
     if (phoneDigits.length < 9) {
-      window.alert("Enter a valid phone number (at least 9 digits).");
+      setCheckoutError("Enter a valid phone number (at least 9 digits).");
       return;
     }
     if (!addressLine.trim() || !ward.trim()) {
-      window.alert("Please enter ward and street address.");
+      setCheckoutError("Please enter ward and street address.");
       return;
     }
     const parts = [fullName.trim(), addressLine.trim(), ward.trim(), city.trim()];
@@ -150,7 +155,7 @@ export default function Cart() {
       setPlacedOrder(res.data?.data);
       await loadServerCart();
     } catch (e) {
-      window.alert(e.response?.data?.message || "Order could not be placed");
+      setCheckoutError(e.response?.data?.message || "Order could not be placed");
     } finally {
       setSubmitting(false);
     }
@@ -169,13 +174,19 @@ export default function Cart() {
             Total:{" "}
             <strong className="text-[#ff0000]">{formatPrice(placedOrder.totalAmount)}₫</strong>
           </p>
+          <Link
+            to="/orders"
+            className="block w-full rounded-xl bg-[#0875dc] py-3 text-center font-bold text-white no-underline mb-3"
+          >
+            View my orders
+          </Link>
           <button
             type="button"
             onClick={() => {
               setPlacedOrder(null);
               navigate("/");
             }}
-            className="w-full rounded-xl bg-[#0875dc] py-3 font-bold text-white"
+            className="w-full rounded-xl border border-[#ddd] bg-white py-3 font-bold text-[#333]"
           >
             Back to home
           </button>
@@ -218,6 +229,21 @@ export default function Cart() {
             {error && token && !loading && (
               <p className="text-center text-red-600 py-8">{error}</p>
             )}
+
+            {/* Inline action error (qty / remove failures) */}
+            {actionError && (
+              <div className="mb-3 flex items-center justify-between rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[13px] text-red-700">
+                <span>{actionError}</span>
+                <button
+                  type="button"
+                  onClick={() => setActionError(null)}
+                  className="ml-3 text-red-400 hover:text-red-600"
+                >
+                  <i className="fa-solid fa-xmark" />
+                </button>
+              </div>
+            )}
+
             {!loading && items.length === 0 && (
               <div className="py-10 text-center">
                 <p className="text-[#666] mb-4">Your cart is empty.</p>
@@ -379,9 +405,29 @@ export default function Cart() {
                   />
                   <span>
                     I agree with the{" "}
-                    <span className="text-[#1683ff]">personal data processing policy</span> of MIT Zone.
+                    <Link
+                      to="/info/personal-data-policy"
+                      className="text-[#1683ff] no-underline hover:underline"
+                    >
+                      personal data processing policy
+                    </Link>{" "}
+                    of MIT Zone.
                   </span>
                 </label>
+
+                {/* Inline checkout error */}
+                {checkoutError && (
+                  <div className="mb-3 flex items-center justify-between rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[13px] text-red-700">
+                    <span>{checkoutError}</span>
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutError(null)}
+                      className="ml-3 text-red-400 hover:text-red-600"
+                    >
+                      <i className="fa-solid fa-xmark" />
+                    </button>
+                  </div>
+                )}
 
                 <button
                   type="button"

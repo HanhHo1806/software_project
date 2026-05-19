@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProductById, clearSelectedProduct } from "../../../store/productsSlice";
@@ -19,14 +19,69 @@ const ProductDetail = () => {
   const [adding, setAdding] = useState(false);
   const [addMessage, setAddMessage] = useState(null);
 
+  // Flash sale
+  const [flashSale, setFlashSale] = useState(null);
+
+  useEffect(() => {
+    if (!productId) return;
+    client.get(`/flash-sales/product/${productId}`)
+      .then((res) => {
+        const d = res.data?.data;
+        if (d?.discountPercentage) setFlashSale(d);
+      })
+      .catch(() => {});
+  }, [productId]);
+
+  // Reviews
+  const [reviews, setReviews] = useState([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ rating: 5, comment: "" });
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState(null);
+  const [reviewSuccess, setReviewSuccess] = useState(false);
+
+  const fetchReviews = useCallback(async (pid) => {
+    setReviewsLoading(true);
+    try {
+      const res = await client.get(`/products/${pid}/reviews`, { params: { size: 20 } });
+      setReviews(res.data?.data?.content ?? []);
+    } catch {
+      // non-critical
+    } finally {
+      setReviewsLoading(false);
+    }
+  }, []);
+
+  async function handleReviewSubmit(e) {
+    e.preventDefault();
+    setReviewError(null);
+    setReviewSuccess(false);
+    setReviewSubmitting(true);
+    try {
+      await client.post("/reviews", {
+        productId: Number(productId),
+        rating: reviewForm.rating,
+        comment: reviewForm.comment.trim() || null,
+      });
+      setReviewForm({ rating: 5, comment: "" });
+      setReviewSuccess(true);
+      await fetchReviews(productId);
+    } catch (e) {
+      setReviewError(e.response?.data?.message || "Could not submit review.");
+    } finally {
+      setReviewSubmitting(false);
+    }
+  }
+
   useEffect(() => {
     if (productId) {
       dispatch(fetchProductById(productId));
+      fetchReviews(productId);
     }
     return () => {
       dispatch(clearSelectedProduct());
     };
-  }, [productId, dispatch]);
+  }, [productId, dispatch, fetchReviews]);
 
   useEffect(() => {
     setSelectedVariantId(null);
@@ -194,18 +249,36 @@ const ProductDetail = () => {
             </div>
 
             {/* Pricing */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="text-3xl font-bold text-white">
-                {formatPrice(basePrice)}
-              </div>
-              {originalPrice > basePrice && (
+            <div className="flex items-center gap-3 mb-6 flex-wrap">
+              {flashSale?.discountPercentage ? (
                 <>
+                  <div className="text-3xl font-bold text-red-400">
+                    {formatPrice(
+                      Number(basePrice) * (1 - flashSale.discountPercentage / 100)
+                    )}
+                  </div>
                   <div className="text-lg text-white/50 line-through">
-                    {formatPrice(originalPrice)}
+                    {formatPrice(basePrice)}
                   </div>
-                  <div className="text-lg font-bold text-red-500">
-                    -{discount}%
+                  <span className="rounded-full bg-red-500/20 px-3 py-1 text-sm font-bold text-red-400">
+                    Flash Sale -{flashSale.discountPercentage}%
+                  </span>
+                </>
+              ) : (
+                <>
+                  <div className="text-3xl font-bold text-white">
+                    {formatPrice(basePrice)}
                   </div>
+                  {originalPrice > basePrice && (
+                    <>
+                      <div className="text-lg text-white/50 line-through">
+                        {formatPrice(originalPrice)}
+                      </div>
+                      <div className="text-lg font-bold text-red-500">
+                        -{discount}%
+                      </div>
+                    </>
+                  )}
                 </>
               )}
             </div>
@@ -320,6 +393,101 @@ const ProductDetail = () => {
             <h3 className="text-white font-bold mb-2">Easy Returns</h3>
             <p className="text-white/60 text-sm">30-day return policy</p>
           </div>
+        </div>
+
+        {/* Reviews */}
+        <div className="mt-16">
+          <h2 className="text-xl font-bold text-white mb-6">Customer Reviews</h2>
+
+          {/* Write a review (logged-in only) */}
+          {token && (
+            <div className="bg-[#1a1a1a] rounded-xl border border-white/10 p-6 mb-8">
+              <h3 className="text-sm font-semibold text-white/60 uppercase tracking-wide mb-4">
+                Write a review
+              </h3>
+              <form onSubmit={handleReviewSubmit} className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-white/60 text-sm">Rating:</span>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setReviewForm((f) => ({ ...f, rating: star }))}
+                      className="text-2xl leading-none"
+                    >
+                      <i
+                        className={`fa-${star <= reviewForm.rating ? "solid" : "regular"} fa-star ${
+                          star <= reviewForm.rating ? "text-yellow-400" : "text-white/20"
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  rows={3}
+                  placeholder="Share your experience (optional)"
+                  value={reviewForm.comment}
+                  onChange={(e) => setReviewForm((f) => ({ ...f, comment: e.target.value }))}
+                  className="rounded-xl border border-white/10 bg-[#111] px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-yellow-400/50 resize-none"
+                />
+                {reviewError && <p className="text-xs text-red-400">{reviewError}</p>}
+                {reviewSuccess && (
+                  <p className="text-xs text-green-400">Review submitted. Thank you!</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={reviewSubmitting}
+                  className="self-start rounded-xl bg-yellow-400 px-5 py-2.5 text-sm font-bold text-black hover:bg-yellow-300 disabled:opacity-50"
+                >
+                  {reviewSubmitting ? "Submitting…" : "Submit review"}
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* Review list */}
+          {reviewsLoading ? (
+            <p className="text-white/40 text-sm">Loading reviews…</p>
+          ) : reviews.length === 0 ? (
+            <p className="text-white/40 text-sm">No reviews yet. Be the first!</p>
+          ) : (
+            <div className="space-y-4">
+              {reviews.map((r) => (
+                <div
+                  key={r.id}
+                  className="bg-[#1a1a1a] rounded-xl border border-white/10 px-6 py-4"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <i
+                          key={star}
+                          className={`fa-${star <= r.rating ? "solid" : "regular"} fa-star text-sm ${
+                            star <= r.rating ? "text-yellow-400" : "text-white/20"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-xs text-white/30">
+                      {r.createdAt
+                        ? new Date(r.createdAt).toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })
+                        : ""}
+                    </span>
+                  </div>
+                  {r.userName && (
+                    <p className="text-xs text-white/50 mb-1">{r.userName}</p>
+                  )}
+                  {r.comment && (
+                    <p className="text-sm text-white/80 leading-relaxed">{r.comment}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

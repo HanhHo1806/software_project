@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
     return (
@@ -39,8 +39,8 @@ const Footer = () => {
                         max-[480px]:gap-[14px]
                     "
                 >
-                    <a
-                        href="#"
+                    <Link
+                        to="/"
                         className="
                             text-[40px]
                             font-medium
@@ -63,7 +63,7 @@ const Footer = () => {
                         <span className="text-[#00a651]">O</span>
                         <span className="text-[#00aeef]">N</span>
                         <span className="text-[#ec008c]">E</span>
-                    </a>
+                    </Link>
 
                     <div
                         className="
@@ -194,7 +194,10 @@ const Footer = () => {
                             <ul className="mt-[10px] flex list-none items-center gap-3">
                                 <li className="leading-none">
                                     <a
-                                        href="#"
+                                        href="https://www.facebook.com/mitzone"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="MIT Zone Facebook"
                                         className="
                                             flex
                                             h-[34px]
@@ -218,7 +221,10 @@ const Footer = () => {
 
                                 <li className="leading-none">
                                     <a
-                                        href="#"
+                                        href="https://www.youtube.com/@mitzone"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="MIT Zone YouTube"
                                         className="
                                             flex
                                             h-[34px]
@@ -242,7 +248,10 @@ const Footer = () => {
 
                                 <li className="leading-none">
                                     <a
-                                        href="#"
+                                        href="https://x.com/mitzone"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label="MIT Zone X"
                                         className="
                                             flex
                                             h-[34px]
@@ -280,39 +289,39 @@ const Footer = () => {
                                 max-[768px]:text-sm
                             "
                         >
-                            <a
-                                href="#"
+                            <Link
+                                to="/stores"
                                 className="text-white no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Store system
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/stores"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 View 85 stores
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/service-quality"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Service quality
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/warranty-return-policy"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Warranty and return policy
-                            </a>
+                            </Link>
                         </li>
                     </ul>
 
@@ -329,48 +338,48 @@ const Footer = () => {
                                 max-[768px]:text-sm
                             "
                         >
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/customer-support"
                                 className="text-white no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Customer support
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/general-transaction-terms"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 General transaction terms and conditions
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/delivery-policy"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Delivery policy
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/online-shopping-guide"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Online shopping guide
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/payment-guide"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Payment guide
-                            </a>
+                            </Link>
                         </li>
                     </ul>
 
@@ -387,48 +396,48 @@ const Footer = () => {
                                 max-[768px]:text-sm
                             "
                         >
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/about-brand"
                                 className="text-white no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 About the MIT Zone brand
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/vip-rewards"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Earn points / VIP gifts
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/about-mitzone"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 About MITZone
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/corporate-sales"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Corporate sales
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/personal-data-policy"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 Personal data processing policy
-                            </a>
+                            </Link>
                         </li>
                     </ul>
 
@@ -445,21 +454,21 @@ const Footer = () => {
                                 max-[768px]:text-sm
                             "
                         >
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/topcare-warranty-center"
                                 className="text-white no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 TopCare Warranty Center
-                            </a>
+                            </Link>
                         </li>
 
                         <li className="text-sm leading-[1.9] text-[#d7d7d7] max-[768px]:text-[13px]">
-                            <a
-                                href="#"
+                            <Link
+                                to="/info/about-topcare"
                                 className="text-[#d7d7d7] no-underline transition duration-200 hover:text-[#1683f3]"
                             >
                                 About TopCare
-                            </a>
+                            </Link>
                         </li>
                     </ul>
                 </div>
