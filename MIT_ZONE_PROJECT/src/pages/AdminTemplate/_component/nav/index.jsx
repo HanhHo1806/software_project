@@ -1,8 +1,18 @@
 import React from 'react'
 import { useEffect } from "react";
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../../../store/authSlice';
 
 const NavAdmin = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    dispatch(logout());
+    navigate('/login', { replace: true });
+  }
+
   useEffect(() => {
     const navLinks = document.querySelectorAll(".nav-link");
 
@@ -354,6 +364,42 @@ const NavAdmin = () => {
               )}
             </NavLink>
 
+            <NavLink
+              to="flash-sales"
+              className={({ isActive }) =>
+                `nav-link flex items-center gap-3 no-underline px-[14px] py-[13px] rounded-[14px] text-[15px] font-medium transition-all duration-[250ms] ease-in-out min-[651px]:max-[1024px]:text-sm min-[651px]:max-[1024px]:px-3 min-[651px]:max-[1024px]:py-3 max-[650px]:w-full max-[650px]:px-[14px] max-[650px]:py-[13px] ${
+                  isActive
+                    ? "bg-[#111827] text-white shadow-[0_8px_20px_rgba(17,24,39,0.18)]"
+                    : "text-[#374151] hover:bg-[#f3f4f6] hover:text-[#111827]"
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <i className={`fa-solid fa-bolt w-5 text-base text-center ${isActive ? "text-white" : "text-[#6b7280]"}`} />
+                  <span>Flash Sales</span>
+                </>
+              )}
+            </NavLink>
+
+            <NavLink
+              to="news"
+              className={({ isActive }) =>
+                `nav-link flex items-center gap-3 no-underline px-[14px] py-[13px] rounded-[14px] text-[15px] font-medium transition-all duration-[250ms] ease-in-out min-[651px]:max-[1024px]:text-sm min-[651px]:max-[1024px]:px-3 min-[651px]:max-[1024px]:py-3 max-[650px]:w-full max-[650px]:px-[14px] max-[650px]:py-[13px] ${
+                  isActive
+                    ? "bg-[#111827] text-white shadow-[0_8px_20px_rgba(17,24,39,0.18)]"
+                    : "text-[#374151] hover:bg-[#f3f4f6] hover:text-[#111827]"
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <i className={`fa-solid fa-newspaper w-5 text-base text-center ${isActive ? "text-white" : "text-[#6b7280]"}`} />
+                  <span>News</span>
+                </>
+              )}
+            </NavLink>
+
             <p className="nav-title mt-5 mb-2 pl-3 text-xs font-bold text-[#9ca3af]
               uppercase tracking-[0.6px]
 
@@ -426,23 +472,14 @@ const NavAdmin = () => {
               )}
             </NavLink>
 
-            <NavLink
-              to="logout"
-              className={({ isActive }) =>
-                `nav-link logout flex items-center gap-3 no-underline px-[14px] py-[13px] rounded-[14px] text-[15px] font-medium transition-all duration-[250ms] ease-in-out min-[651px]:max-[1024px]:text-sm min-[651px]:max-[1024px]:px-3 min-[651px]:max-[1024px]:py-3 max-[650px]:w-full max-[650px]:px-[14px] max-[650px]:py-[13px] ${
-                  isActive
-                    ? "bg-[#fee2e2] text-[#b91c1c]"
-                    : "text-[#dc2626] hover:bg-[#fee2e2] hover:text-[#b91c1c]"
-                }`
-              }
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="nav-link logout flex items-center gap-3 w-full px-[14px] py-[13px] rounded-[14px] text-[15px] font-medium transition-all duration-[250ms] ease-in-out min-[651px]:max-[1024px]:text-sm min-[651px]:max-[1024px]:px-3 min-[651px]:max-[1024px]:py-3 max-[650px]:w-full max-[650px]:px-[14px] max-[650px]:py-[13px] text-[#dc2626] hover:bg-[#fee2e2] hover:text-[#b91c1c] border-0 bg-transparent cursor-pointer text-left"
             >
-              {({ isActive }) => (
-                <>
-                  <i className={`fa-solid fa-right-from-bracket w-5 text-base text-center ${isActive ? "text-[#b91c1c]" : "text-[#dc2626]"}`} />
-                  <span>Logout</span>
-                </>
-              )}
-            </NavLink>
+              <i className="fa-solid fa-right-from-bracket w-5 text-base text-center text-[#dc2626]" />
+              <span>Logout</span>
+            </button>
           </nav>
         </aside>
 

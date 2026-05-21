@@ -27,5 +27,9 @@ public class CartDTO {
         private String productName;
         private Integer quantity;
         private BigDecimal priceAtAdd;
+        private String productImageUrl;
+        private BigDecimal productOriginalPrice;
+        private Long productVariantId;
+        private String variantLabel;
     }
 }

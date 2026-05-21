@@ -4,7 +4,7 @@ import axios from "axios";
 
 const API_BASE = "/api";
 
-const HomeCategoryCarousel = ({ title, categoryId, categoryPath, size = 12 }) => {
+const HomeCategoryCarousel = ({ title, categoryId, categoryPath, size = 500 }) => {
   const trackRef = useRef(null);
   const windowRef = useRef(null);
   const currentTranslateRef = useRef(0);
@@ -286,8 +286,17 @@ const HomeCategoryCarousel = ({ title, categoryId, categoryPath, size = 12 }) =>
                                     "
                     >
                       <div className="product_image mb-4 w-full text-center">
-                        <div className="mx-auto flex h-[160px] w-full items-center justify-center rounded-[16px] bg-[#1a1a1a] text-gray-500">
-                          <i className="fa-solid fa-image"></i>
+                        <div className="mx-auto flex h-[160px] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#1a1a1a] text-gray-500">
+                          {product.imageUrl ? (
+                            <img
+                              src={product.imageUrl}
+                              alt=""
+                              className="max-h-full max-w-full object-contain p-3"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <i className="fa-solid fa-image"></i>
+                          )}
                         </div>
                       </div>
 

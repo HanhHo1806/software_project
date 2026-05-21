@@ -1,14 +1,18 @@
 package com.mitzone.controller;
 
 import com.mitzone.dto.ApiResponseDTO;
+import com.mitzone.dto.FlashSaleRequest;
 import com.mitzone.entity.FlashSale;
 import com.mitzone.service.FlashSaleService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -19,7 +23,6 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/flash-sales")
 @Tag(name = "Flash Sales", description = "Flash sale endpoints")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 public class FlashSaleController {
 
     @Autowired
@@ -57,5 +60,43 @@ public class FlashSaleController {
         response.put("available", flashSaleService.checkFlashSaleAvailable(productId));
 
         return ResponseEntity.ok(ApiResponseDTO.success(response, "Discounted price retrieved successfully"));
+    }
+
+    @GetMapping("/admin/all")
+    @PreAuthorize("hasRole('ADMIN')")
+    @SecurityRequirement(name = "bearer")
+    @Operation(summary = "Get all flash sales (admin)", description = "Retrieve all flash sales regardless of status")
+    public ResponseEntity<ApiResponseDTO<Page<FlashSale>>> getAllFlashSalesAdmin(Pageable pageable) {
+        return ResponseEntity.ok(ApiResponseDTO.success(
+                flashSaleService.getAllFlashSalesAdmin(pageable), "Flash sales retrieved successfully"));
+    }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    @SecurityRequirement(name = "bearer")
+    @Operation(summary = "Create flash sale (admin)")
+    public ResponseEntity<ApiResponseDTO<FlashSale>> createFlashSale(@RequestBody FlashSaleRequest req) {
+        FlashSale sale = flashSaleService.createFlashSale(req);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponseDTO.success(sale, "Flash sale created successfully"));
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @SecurityRequirement(name = "bearer")
+    @Operation(summary = "Update flash sale (admin)")
+    public ResponseEntity<ApiResponseDTO<FlashSale>> updateFlashSale(
+            @PathVariable Long id, @RequestBody FlashSaleRequest req) {
+        return ResponseEntity.ok(ApiResponseDTO.success(
+                flashSaleService.updateFlashSale(id, req), "Flash sale updated successfully"));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @SecurityRequirement(name = "bearer")
+    @Operation(summary = "Delete flash sale (admin)")
+    public ResponseEntity<ApiResponseDTO<Void>> deleteFlashSale(@PathVariable Long id) {
+        flashSaleService.deleteFlashSale(id);
+        return ResponseEntity.ok(ApiResponseDTO.success(null, "Flash sale deleted successfully"));
     }
 }

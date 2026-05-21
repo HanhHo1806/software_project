@@ -22,6 +22,7 @@ public class ProductDTO {
     private Integer stockQuantity;
     private String status;
     private Float rating;
+    private String imageUrl;
     private List<ProductVariantDTO> variants;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

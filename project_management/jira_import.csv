@@ -1,0 +1,34 @@
+Issue Type,Summary,Epic Name,Epic Link,Sprint,Assignee,Priority,Status,Story point estimate,Description
+Epic,Project Management & Planning,PM & Planning,,,,High,Done,,All planning and documentation deliverables
+Epic,System Design,System Design,,,,High,Done,,Architecture database and UI design deliverables
+Epic,Backend Development,Backend Dev,,,,High,Done,,All Spring Boot REST API deliverables
+Epic,Frontend Development,Frontend Dev,,,,High,Done,,All React SPA deliverables
+Epic,Testing & Quality Assurance,QA & Testing,,,,High,Done,,All testing and QA deliverables
+Epic,Deployment & Project Closure,Deployment,,,,Medium,In Progress,,Deployment configuration and final submission deliverables
+Story,Project Charter & Planning,,Project Management & Planning,MIT Zone Sprint 1,hanh,High,Done,3,As a project team we need a signed project charter so that the project is formally authorised and the PM has authority to allocate resources.
+Story,WBS & Gantt Schedule,,Project Management & Planning,MIT Zone Sprint 1,hanh,High,Done,2,As a project team we need a WBS and Gantt chart so that all tasks and dependencies are visible and schedulable.
+Story,Risk Register,,Project Management & Planning,MIT Zone Sprint 1,hanh,Medium,Done,2,As a project manager I want a documented risk register so that known risks are tracked with mitigation strategies.
+Story,System Architecture Design,,System Design,MIT Zone Sprint 1,hanh,High,Done,3,As a developer I want a defined 3-tier architecture diagram so that all team members build towards the same system structure.
+Story,UI Wireframes,,System Design,MIT Zone Sprint 2,anh,Medium,Done,2,As a frontend developer I want approved UI wireframes for all key pages so that development has a consistent visual reference.
+Story,MySQL Database Schema,,System Design,MIT Zone Sprint 2,hanh,High,Done,3,As a backend developer I want a finalised ER diagram and MySQL schema so that data relationships are stable before coding begins.
+Story,JWT Authentication Service,,Backend Development,MIT Zone Sprint 2,hanh,High,Done,3,As a customer I want to register with my email and password so that I can access my account order history and cart.
+Story,Product & Category API,,Backend Development,MIT Zone Sprint 3,hanh,High,Done,5,As a customer I want to browse products by category so that I can find items relevant to my interests quickly.
+Story,Cart & Order API,,Backend Development,MIT Zone Sprint 4,hanh,High,Done,5,As a customer I want to add products to my cart and place an order so that I can purchase multiple items in one transaction.
+Story,Flash Sale API,,Backend Development,MIT Zone Sprint 5,hanh,High,Done,3,As a customer I want to see flash sale prices on eligible products so that I can take advantage of time-limited discounts.
+Story,News & Review API,,Backend Development,MIT Zone Sprint 5,hanh,Medium,Done,3,As a customer I want to read news articles and submit product reviews so that I stay informed and can share my experience.
+Story,User Management API,,Backend Development,MIT Zone Sprint 5,hanh,High,Done,3,As an admin I want to manage user accounts and assign roles so that I can control who has staff or admin access.
+Story,Auth & Home Pages,,Frontend Development,MIT Zone Sprint 2,anh,High,Done,2,As a customer I want to log in and remain logged in across pages so that I do not need to authenticate on every visit.
+Story,Product Category Pages,,Frontend Development,MIT Zone Sprint 3,anh,High,Done,5,As a customer I want to view a product detail page and select a variant so that I add the exact item I want to my cart.
+Story,Cart & Order Pages,,Frontend Development,MIT Zone Sprint 4,anh,High,Done,3,As a customer I want to view my cart and place an order so that I can confirm and submit my purchase.
+Story,Admin Dashboard,,Frontend Development,MIT Zone Sprint 6,anh,High,Done,8,As an admin I want to access a dashboard so that I can manage products categories orders users staff and flash sales from one place.
+Story,Unit Tests — Backend (JUnit),,Testing & Quality Assurance,MIT Zone Sprint 6,quang,High,Done,3,As a developer I want unit tests for all service-layer methods so that regressions are caught before integration.
+Story,Unit Tests — Frontend (Vitest),,Testing & Quality Assurance,MIT Zone Sprint 6,quang,High,Done,2,As a developer I want unit tests for key React components so that UI logic is verified independently.
+Story,Integration Tests,,Testing & Quality Assurance,MIT Zone Sprint 7,quang,High,Done,5,As a QA lead I want end-to-end API tests so that the full request lifecycle is validated against real data.
+Story,Bug Fixes & Refinement,,Testing & Quality Assurance,MIT Zone Sprint 7,quang,High,Done,5,As a QA lead I want all identified bugs fixed and re-tested so that the system is stable for the final demo.
+Story,UAT — Full Platform Sign-off,,Testing & Quality Assurance,MIT Zone Sprint 7,quang,High,Done,3,As a project manager I want a user acceptance test walkthrough against all success criteria so that the product is formally accepted.
+Story,Deployment Configuration,,Deployment & Project Closure,MIT Zone Sprint 7,hanh,Medium,Done,3,As a developer I want a local run guide and Docker setup so that anyone can run the project from the cloned repository.
+Story,Final Report Compilation,,Deployment & Project Closure,MIT Zone Sprint 8,quang,High,In Progress,5,As a project team we need a completed final report following the ISYS2101 template so that the academic submission is complete.
+Story,Product Demo Video Recording,,Deployment & Project Closure,MIT Zone Sprint 8,hanh,High,In Progress,2,As a project team we need a 5-to-10 minute demo video showing all key features so that evaluators can assess the working product.
+Story,Social Login (OAuth2 Google),,Backend Development,MIT Zone Sprint 8,hanh,Low,To Do,3,As a customer I want to log in with my Google account so that I can register without creating a new password. (Descoped — config stubs only)
+Story,Production Cloud Deployment,,Deployment & Project Closure,MIT Zone Sprint 8,hanh,Low,To Do,5,As a stakeholder I want the application accessible via a public URL so that evaluators can access it without a local setup. (Descoped)
+Story,Mobile Admin Responsiveness,,Frontend Development,MIT Zone Sprint 8,anh,Low,To Do,2,As an admin I want the admin dashboard to be usable on mobile viewport sizes so that staff can manage the system from any device. (Partially met)

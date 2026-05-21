@@ -1,5 +1,6 @@
 package com.mitzone.service;
 
+import com.mitzone.dto.FlashSaleRequest;
 import com.mitzone.entity.FlashSale;
 import com.mitzone.entity.Product;
 import com.mitzone.exception.ResourceNotFoundException;
@@ -112,5 +113,55 @@ public class FlashSaleService {
 
         sale.setStockLimit(sale.getStockLimit() - quantity);
         flashSaleRepository.save(sale);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<FlashSale> getAllFlashSalesAdmin(Pageable pageable) {
+        return flashSaleRepository.findAll(pageable);
+    }
+
+    @Transactional
+    public FlashSale createFlashSale(FlashSaleRequest req) {
+        Product product = productRepository.findById(req.getProductId())
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+
+        FlashSale sale = new FlashSale();
+        sale.setProduct(product);
+        sale.setDiscountPercent(req.getDiscountPercent());
+        sale.setDiscountAmount(req.getDiscountAmount());
+        sale.setSaleStartTime(req.getSaleStartTime());
+        sale.setSaleEndTime(req.getSaleEndTime());
+        sale.setStockLimit(req.getStockLimit());
+        sale.setStatus(req.getStatus() != null
+                ? FlashSale.Status.valueOf(req.getStatus())
+                : FlashSale.Status.PENDING);
+        return flashSaleRepository.save(sale);
+    }
+
+    @Transactional
+    public FlashSale updateFlashSale(Long id, FlashSaleRequest req) {
+        FlashSale sale = flashSaleRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Flash sale not found"));
+
+        if (req.getProductId() != null) {
+            Product product = productRepository.findById(req.getProductId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+            sale.setProduct(product);
+        }
+        if (req.getDiscountPercent() != null) sale.setDiscountPercent(req.getDiscountPercent());
+        if (req.getDiscountAmount() != null) sale.setDiscountAmount(req.getDiscountAmount());
+        if (req.getSaleStartTime() != null) sale.setSaleStartTime(req.getSaleStartTime());
+        if (req.getSaleEndTime() != null) sale.setSaleEndTime(req.getSaleEndTime());
+        if (req.getStockLimit() != null) sale.setStockLimit(req.getStockLimit());
+        if (req.getStatus() != null) sale.setStatus(FlashSale.Status.valueOf(req.getStatus()));
+        return flashSaleRepository.save(sale);
+    }
+
+    @Transactional
+    public void deleteFlashSale(Long id) {
+        if (!flashSaleRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Flash sale not found");
+        }
+        flashSaleRepository.deleteById(id);
     }
 }

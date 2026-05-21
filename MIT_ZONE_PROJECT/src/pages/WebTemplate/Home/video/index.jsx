@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import video from "./asset/Introducing iPhone 17 Pro  Apple_1080p.mp4";
+
+const VIDEO_URL = import.meta.env.VITE_HERO_VIDEO_URL || "";
 
 const VideoHero = () => {
     useEffect(() => {
@@ -76,7 +77,7 @@ const VideoHero = () => {
                 playsInline
                 poster="https://cdn.tgdd.vn/Products/Images/42/329149/iphone-16-pro-max-sa-mac-thumb-1-600x600.jpg"
             >
-                <source src={video} type="video/mp4" />
+                {VIDEO_URL && <source src={VIDEO_URL} type="video/mp4" />}
             </video>
 
             {/* DARK OVERLAY */}

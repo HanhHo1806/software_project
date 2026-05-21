@@ -48,6 +48,9 @@ public class Product {
     @Column(name = "rating")
     private Float rating;
 
+    @Column(name = "image_url", length = 1024)
+    private String imageUrl;
+
     @JsonIgnore
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductVariant> variants = new ArrayList<>();

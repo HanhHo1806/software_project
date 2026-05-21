@@ -10,7 +10,7 @@ export const fetchProducts = createAsyncThunk(
     const response = await axios.get(`${API_BASE}/products`, {
       params: {
         page: params.page || 0,
-        size: params.size || 20,
+        size: params.size ?? 500,
       },
     });
     return response.data.data;
@@ -33,7 +33,7 @@ export const fetchProductsByCategory = createAsyncThunk(
     const isObject = params && typeof params === "object";
     const categoryId = isObject ? params.categoryId : params;
     const page = isObject && params.page !== undefined ? params.page : 0;
-    const size = isObject && params.size !== undefined ? params.size : 20;
+    const size = isObject && params.size !== undefined ? params.size : 500;
 
     const response = await axios.get(`${API_BASE}/products/category/${categoryId}`, {
       params: {

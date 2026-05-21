@@ -9,7 +9,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -18,7 +20,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/products")
 @Tag(name = "Products", description = "Product management endpoints")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 public class ProductController {
 
     @Autowired
@@ -80,5 +81,39 @@ public class ProductController {
     public ResponseEntity<ApiResponseDTO<List<ProductVariantDTO>>> getProductVariants(@PathVariable Long id) {
         List<ProductVariantDTO> variants = productService.getProductVariants(id);
         return ResponseEntity.ok(ApiResponseDTO.success(variants, "Product variants retrieved successfully"));
+    }
+
+    @GetMapping("/admin/all")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Get all products (admin)", description = "Retrieve all products including inactive ones (Admin only)")
+    public ResponseEntity<ApiResponseDTO<Page<ProductDTO>>> getAllProductsAdmin(Pageable pageable) {
+        Page<ProductDTO> products = productService.getAllProductsAdmin(pageable);
+        return ResponseEntity.ok(ApiResponseDTO.success(products, "Products retrieved successfully"));
+    }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Create product", description = "Create a new product (Admin only)")
+    public ResponseEntity<ApiResponseDTO<ProductDTO>> createProduct(@RequestBody ProductDTO dto) {
+        ProductDTO product = productService.createProduct(dto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponseDTO.success(product, "Product created successfully"));
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Update product", description = "Update an existing product (Admin only)")
+    public ResponseEntity<ApiResponseDTO<ProductDTO>> updateProduct(
+            @PathVariable Long id, @RequestBody ProductDTO dto) {
+        ProductDTO product = productService.updateProduct(id, dto);
+        return ResponseEntity.ok(ApiResponseDTO.success(product, "Product updated successfully"));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Delete product", description = "Delete a product (Admin only)")
+    public ResponseEntity<ApiResponseDTO<Void>> deleteProduct(@PathVariable Long id) {
+        productService.deleteProduct(id);
+        return ResponseEntity.ok(ApiResponseDTO.success(null, "Product deleted successfully"));
     }
 }

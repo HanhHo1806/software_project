@@ -11,8 +11,9 @@ import java.util.Optional;
 
 @Repository
 public interface CartItemRepository extends JpaRepository<CartItem, Long> {
-    Optional<CartItem> findByCartIdAndProductIdAndProductVariantId(Long cartId, Long productId, Long variantId);
-    Optional<CartItem> findByCartIdAndProductId(Long cartId, Long productId);
+    Optional<CartItem> findByCart_IdAndProduct_IdAndProductVariant_Id(Long cartId, Long productId, Long variantId);
+
+    Optional<CartItem> findByCart_IdAndProduct_IdAndProductVariantIsNull(Long cartId, Long productId);
     
     @Modifying
     @Query("DELETE FROM CartItem ci WHERE ci.cart.id = :cartId")

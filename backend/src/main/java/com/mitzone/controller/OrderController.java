@@ -13,12 +13,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/orders")
 @Tag(name = "Orders", description = "Order management endpoints")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 @SecurityRequirement(name = "bearer")
 public class OrderController {
 
@@ -62,7 +62,16 @@ public class OrderController {
         return ResponseEntity.ok(ApiResponseDTO.success(order, "Order retrieved successfully"));
     }
 
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Get all orders (admin)", description = "Retrieve all orders across all users (Admin only)")
+    public ResponseEntity<ApiResponseDTO<Page<OrderDTO>>> getAllOrdersAdmin(Pageable pageable) {
+        Page<OrderDTO> orders = orderService.getAllOrders(pageable);
+        return ResponseEntity.ok(ApiResponseDTO.success(orders, "Orders retrieved successfully"));
+    }
+
     @PutMapping("/{orderId}/status")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Update order status", description = "Change the status of an order (Admin only)")
     public ResponseEntity<ApiResponseDTO<OrderDTO>> updateOrderStatus(
             @PathVariable Long orderId,

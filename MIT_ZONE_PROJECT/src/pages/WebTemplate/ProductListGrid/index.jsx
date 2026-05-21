@@ -2,18 +2,21 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts, fetchProductsByCategory } from "../../../store/productsSlice";
+import client from "../../../api/client";
+import { addToGuestCart } from "../../../lib/guestCart";
 
 const ProductListGrid = ({ categoryId = null, title = "Products" }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { products, loading, error } = useSelector((state) => state.products);
+  const { token } = useSelector((state) => state.auth);
   const [displayCount, setDisplayCount] = useState(12);
 
   useEffect(() => {
     if (categoryId) {
-      dispatch(fetchProductsByCategory({ categoryId, page: 0, size: 100 }));
+      dispatch(fetchProductsByCategory({ categoryId, page: 0, size: 500 }));
     } else {
-      dispatch(fetchProducts({ page: 0, size: 100 }));
+      dispatch(fetchProducts({ page: 0, size: 500 }));
     }
   }, [dispatch, categoryId]);
 
@@ -29,6 +32,39 @@ const ProductListGrid = ({ categoryId = null, title = "Products" }) => {
   const handleProductClick = (productId) => {
     navigate(`/product/${productId}`);
   };
+
+  async function handleAddToCart(e, product) {
+    e.stopPropagation();
+    const variants = product.variants || [];
+    if (variants.length > 0) {
+      navigate(`/product/${product.id}`);
+      return;
+    }
+    const unit = Number(product.basePrice || 0);
+    if (!token) {
+      addToGuestCart({
+        productId: product.id,
+        productVariantId: null,
+        quantity: 1,
+        priceAtAdd: unit,
+        productName: product.name,
+        productImageUrl: product.imageUrl,
+        productOriginalPrice: product.originalPrice,
+        variantLabel: null,
+      });
+      window.alert("Added to your bag. You can sign in when you are ready to checkout.");
+      return;
+    }
+    try {
+      await client.post("/cart/add", {
+        productId: product.id,
+        quantity: 1,
+      });
+      window.alert("Added to cart");
+    } catch (err) {
+      window.alert(err.response?.data?.message || "Could not add to cart");
+    }
+  }
 
   if (loading && products.length === 0) {
     return (
@@ -67,7 +103,16 @@ const ProductListGrid = ({ categoryId = null, title = "Products" }) => {
                 <div className="relative bg-[#1a1a1a] rounded-lg overflow-hidden hover:bg-[#222] transition-all duration-300">
                   {/* Image Placeholder */}
                   <div className="aspect-square bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
-                    <i className="fa-solid fa-image text-4xl text-gray-600"></i>
+                    {product.imageUrl ? (
+                      <img
+                        src={product.imageUrl}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-contain p-4"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <i className="fa-solid fa-image text-4xl text-gray-600"></i>
+                    )}
 
                     {/* Discount Badge */}
                     {discount > 0 && (
@@ -117,7 +162,7 @@ const ProductListGrid = ({ categoryId = null, title = "Products" }) => {
                     {/* Add to Cart Button */}
                     <button
                       onClick={(e) => {
-                        e.stopPropagation();
+                        handleAddToCart(e, product);
                       }}
                       className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 px-3 rounded text-sm transition-colors duration-300"
                     >

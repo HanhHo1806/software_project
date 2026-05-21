@@ -47,3 +47,5 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+/software_project/project_management/
